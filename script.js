@@ -1576,7 +1576,6 @@ function generateExam() {
         <div class="q-block">
             <h4>السؤال ${i+1}:</h4>
             <p>${item.q}</p>
-            <small>تلميح: ${item.h}</small>
             <div class="ans-box" contenteditable="true"></div>
         </div>`;
     });

@@ -1,0 +1,319 @@
+/* --- المتغيرات العامة --- */
+:root {
+    --vert-bouteille: #004d40; 
+    --vert-light: #00796b;
+    --gold: #D4AF37; 
+    --gold-light: #F4C430;
+    --black: #0a0a0a;
+    --text-color: #e0e0e0;
+    --glass-bg: rgba(0, 77, 64, 0.8);
+    --error-red: #ff5252;
+}
+
+/* --- الإعدادات الأساسية --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* تخصيص شريط التمرير */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+body {
+    font-family: 'Reem Kufi', sans-serif;
+    background-color: var(--black);
+    background-image: 
+        radial-gradient(circle at 50% 50%, #112e2a 0%, #000000 100%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* --- Header --- */
+header {
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 2px solid var(--gold);
+    background: rgba(10, 10, 10, 0.95);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.main-title {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 1.8rem;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.signature {
+    font-family: 'Cinzel Decorative', cursive; 
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* --- Countdown --- */
+.countdown-container {
+    background: linear-gradient(145deg, #1a1a1a, #002d26);
+    padding: 15px;
+    margin: 15px auto;
+    width: 92%;
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.timer-display {
+    display: flex;
+    justify-content: space-around;
+    font-weight: bold;
+    font-size: 1.3rem;
+    font-family: 'Times New Roman', serif;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-unit span { 
+    font-size: 0.75rem; 
+    color: var(--gold); 
+    font-family: 'Reem Kufi', sans-serif;
+    margin-top: 4px;
+}
+
+/* --- Problems Section --- */
+.problems-section {
+    padding: 15px;
+    background: rgba(255,255,255,0.03);
+    margin: 10px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.section-title {
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 10px;
+}
+
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.problem-card {
+    background: linear-gradient(145deg, #1e1e1e, #0a0a0a);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+}
+
+.problem-card i {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.problem-card span {
+    font-size: 0.85rem;
+    color: #fff;
+    word-wrap: break-word;
+}
+
+.problem-card:active {
+    transform: scale(0.92);
+    background: var(--gold);
+}
+
+.problem-card:active i, .problem-card:active span {
+    color: #000;
+}
+
+/* Advice Display Box (Glassmorphism) */
+.advice-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* --- Exam Section --- */
+.exam-section {
+    padding: 15px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+select {
+    flex: 1;
+    padding: 12px;
+    background: #111;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23D4AF37' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+}
+
+.btn-main {
+    background: linear-gradient(45deg, var(--gold), var(--gold-light));
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Reem Kufi', sans-serif;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* محاكاة ورقة الامتحان */
+.exam-paper {
+    background: #ffffff;
+    background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #1a1a1a;
+    padding: 25px;
+    border-radius: 5px;
+    font-family: 'Times New Roman', serif;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    min-height: 400px;
+    position: relative;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+.exam-paper::before {
+    content: "المحاكاة الرسمية 2026";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    background: var(--vert-bouteille);
+    color: var(--gold);
+    padding: 4px 15px;
+    font-size: 0.8rem;
+    border-radius: 0 0 10px 10px;
+    font-family: 'Reem Kufi', sans-serif;
+}
+
+.q-block {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.q-block h4 { 
+    color: var(--vert-bouteille); 
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.ans-box {
+    width: 100%;
+    min-height: 80px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background: #fafafa;
+    margin-top: 10px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+}
+
+/* منطقة التقييم */
+.eval-area {
+    background: #111;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--gold);
+}
+
+.gold-range {
+    width: 100%;
+    accent-color: var(--gold);
+    margin: 15px 0;
+}
+
+.eval-area textarea {
+    width: 100%;
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+/* انيميشن */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* الهواتف الصغيرة جداً */
+@media (max-width: 380px) {
+    .icon-grid { grid-template-columns: repeat(2, 1fr); }
+    .problem-card { height: 100px; }
+    .main-title { font-size: 1.4rem; }
+}
